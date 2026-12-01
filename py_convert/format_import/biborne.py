@@ -26,15 +26,15 @@ class ImportBiborne(ImportBase):
             "TVA 10%": pl.Float64,
             "TVA 20%": pl.Float64,
             "Total Espèce": pl.Float64,
-            "Total Twint": pl.Float64,
+            #"Total Twint": pl.Float64,
             "Total Tr": pl.Float64,
             "Total CB": pl.Float64,
-            "Cach Glory": pl.Float64,
+            #"Cach Glory": pl.Float64,
             "cheque_vacances": pl.Float64,
             "Total Avoir Decaisse": pl.Float64,
             "Promotion": pl.Float64,
             "Total Dishop": pl.Float64,
-            "TOTAL_ESPÈCES_MONNAYEUR": pl.Float64,
+            #"TOTAL_ESPÈCES_MONNAYEUR": pl.Float64,
         }
         
         if self.path.suffix.lower() == ".csv":
@@ -119,14 +119,14 @@ class ImportBiborne(ImportBase):
              + pl.col("TVA 20%")
              + pl.col("ECART CA HT")
              - pl.col("Total Espèce")
-             - pl.col("Total Twint")
+             #- pl.col("Total Twint")
              - pl.col("Total Tr")
              - pl.col("Total CB")
-             - pl.col("Cach Glory")
+             #- pl.col("Cach Glory")
              - pl.col("cheque_vacances")
              - pl.col("Total Avoir Decaisse")
              - pl.col("Total Dishop")
-             - pl.col("TOTAL_ESPÈCES_MONNAYEUR")
+             #- pl.col("TOTAL_ESPÈCES_MONNAYEUR")
              ).round(2).alias("ECART ECRITURE")
             )
         
@@ -212,15 +212,15 @@ class ImportBiborne(ImportBase):
             })
             
             # Total Twint
-            entries.append({
-            "JournalCode": jrn,
-            "EcritureDate": row["Le jour"],
-            "CompteNum": "58060000",
-            "PieceDate": row["Le jour"],
-            "EcritureLib": "ENC. TWINT", 
-            "Debit": row["Total Twint"], 
-            "Credit": 0.0,
-            })
+            #entries.append({
+            #"JournalCode": jrn,
+            #"EcritureDate": row["Le jour"],
+            #"CompteNum": "58060000",
+            #"PieceDate": row["Le jour"],
+            #"EcritureLib": "ENC. TWINT", 
+            #"Debit": row["Total Twint"], 
+            #"Credit": 0.0,
+            #})
             
             # Total Tr
             entries.append({
@@ -245,15 +245,15 @@ class ImportBiborne(ImportBase):
             })
             
             # Cach Glory
-            entries.append({
-            "JournalCode": jrn,
-            "EcritureDate": row["Le jour"],
-            "CompteNum": "58070000",
-            "PieceDate": row["Le jour"],
-            "EcritureLib": "ENC. CACH GLORY", 
-            "Debit": row["Cach Glory"], 
-            "Credit": 0.0,
-            })
+            #entries.append({
+            #"JournalCode": jrn,
+            #"EcritureDate": row["Le jour"],
+            #"CompteNum": "58070000",
+            #"PieceDate": row["Le jour"],
+            #"EcritureLib": "ENC. CACH GLORY", 
+            #"Debit": row["Cach Glory"], 
+            #"Credit": 0.0,
+            #})
             
             # cheque_vacances
             entries.append({
@@ -289,15 +289,15 @@ class ImportBiborne(ImportBase):
             })
             
             # TOTAL_ESPÈCES_MONNAYEUR
-            entries.append({
-            "JournalCode": jrn,
-            "EcritureDate": row["Le jour"],
-            "CompteNum": "53000000",
-            "PieceDate": row["Le jour"],
-            "EcritureLib": "ENC. ESPÈCES MONNAYEUR", 
-            "Debit": row["TOTAL_ESPÈCES_MONNAYEUR"], 
-            "Credit": 0.0,
-            })
+            #entries.append({
+            #"JournalCode": jrn,
+            #"EcritureDate": row["Le jour"],
+            #"CompteNum": "53000000",
+            #"PieceDate": row["Le jour"],
+            #"EcritureLib": "ENC. ESPÈCES MONNAYEUR", 
+            #"Debit": row["TOTAL_ESPÈCES_MONNAYEUR"], 
+            #"Credit": 0.0,
+            #})
             
             # ECART CA HT
             entries.append({
